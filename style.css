@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+:root {
+  --white: #fff;
+  --black: #000;
+  --red: #e80202;
+  --background: #1a0521;
+  --shadow: 20px 20px 40px rgba(0, 0, 0, 0.2);
+  --before-shadow: 0 -20px 20px rgba(0, 0, 0, 0.1);
+  --after-shadow: -20px 0px 20px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--roboto), sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 15%),
+    radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.05), transparent 18%),
+    linear-gradient(135deg, #2c0c35 0%, #631e7b 45%, #e3295d 100%);
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform: rotate(45deg);
+  background: var(--red);
+  box-shadow: var(--shadow);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -50%;
+  left: 0;
+  box-shadow: var(--before-shadow);
+}
+
+.heart::after {
+  top: 0;
+  left: -50%;
+  box-shadow: var(--after-shadow);
+}
+
+h2 {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.8;
+  font-weight: 900;
+  color: var(--white);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: fadeText 4s ease-in-out infinite;
+}
+
+h2 span {
+  display: block;
+  font-size: 0.4em;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+  animation: fadeText 4s ease-in-out infinite;
+}
+
+.github-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  fill: var(--white);
+  color: var(--red);
+  z-index: 1000;
+}
+
+.github-corner:hover .octo-arm,
+.github-corner:focus .octo-arm {
+  animation: octocat-wave 560ms ease-in-out;
+}
+
+@keyframes fadeText {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(8px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes octocat-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20%,
+  60% {
+    transform: rotate(-25deg);
+  }
+  40%,
+  80% {
+    transform: rotate(10deg);
+  }
+}
+
+@media (max-width: 500px) {
+  .github-corner:hover .octo-arm {
+    animation: none;
+  }
+
+  .github-corner .octo-arm {
+    animation: octocat-wave 560ms ease-in-out;
+  }
+}
